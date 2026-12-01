@@ -1,0 +1,115 @@
+/* Basic dark theme. Bootstrap handles the responsive layout. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #18181f;
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+}
+
+nav a {
+  color: #eeeeee;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #c7a3ff;
+}
+
+header {
+  background: linear-gradient(120deg, #382454, #653b70);
+}
+
+h1 {
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.btn-primary {
+  background-color: #8153b5;
+  border-color: #8153b5;
+}
+
+.btn-primary:hover {
+  background-color: #694096;
+  border-color: #694096;
+}
+
+.mood-button {
+  background-color: #30263e;
+  border: 1px solid #75528e;
+  color: white;
+  padding: 18px 10px;
+}
+
+.mood-button:hover {
+  background-color: #50355f;
+  color: white;
+}
+
+.search-box, .about-box {
+  background-color: #25252f;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.song-card {
+  background-color: #25252f;
+  color: #eeeeee;
+  border: 1px solid #41414e;
+  transition: transform 0.2s;
+}
+
+.song-card:hover {
+  transform: translateY(-3px);
+}
+
+.song-picture {
+  background-color: #453354;
+  color: #ddbcff;
+  text-align: center;
+  font-size: 48px;
+  padding: 18px;
+}
+
+.song-card h3 {
+  font-size: 18px;
+}
+
+small, footer {
+  color: #beb9ca;
+}
+
+.modal-content {
+  background-color: #25252f;
+  color: #eeeeee;
+}
+
+.modal-header {
+  border-color: #41414e;
+}
+
+footer {
+  background-color: #22222a;
+}
+
+@media (max-width: 576px) {
+  .navbar-brand {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .song-card { transition: none; }
+}
