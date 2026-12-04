@@ -12,6 +12,13 @@ try {
     );
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die("Database connection failed: " . $e->getMessage());
+    error_log($e->getMessage());
+    http_response_code(503);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'error' => 'Cannot connect to the smartbase database. Start MySQL in XAMPP, import SQL/smartbase.sql if needed, and check db.php.',
+        'message' => 'Database unavailable. Check XAMPP MySQL and db.php.'
+    ]);
+    exit;
 }
 ?>

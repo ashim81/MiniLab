@@ -1,3 +1,22 @@
+// Both search endpoints require a PHP server, such as XAMPP Apache.
+async function fetchSearchResults(url) {
+    if (window.location.protocol === 'file:' || window.location.port === '5500') {
+        throw new Error('Search needs PHP. Start Apache and MySQL in XAMPP, place this project in htdocs, and open it at http://localhost/SmartBase-Music-Finder/ instead of Live Server.');
+    }
+    var response = await fetch(url);
+    var data;
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error('The search endpoint did not return JSON. Open the project through XAMPP Apache and check the PHP error log.');
+    }
+    if (!response.ok || data.error) {
+        throw new Error(data.error || 'Search failed (HTTP ' + response.status + ').');
+    }
+    if (!Array.isArray(data)) throw new Error('The search endpoint returned an unexpected response.');
+    return data;
+}
+
 // Search songs stored in the SmartBase MySQL database.
 async function searchSongs() {
     var search = document.getElementById('search').value;
@@ -15,17 +34,7 @@ async function searchSongs() {
         + '&bpm=' + bpm;
 
     try {
-        var response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error('Server returned an error.');
-        }
-
-        var songs = await response.json();
-
-        if (songs.error) {
-            throw new Error(songs.error);
-        }
+        var songs = await fetchSearchResults(url);
 
         if (songs.length === 0) {
             resultCount.textContent = 'No songs found. Try another search or import some songs.';
@@ -40,7 +49,7 @@ async function searchSongs() {
 
     } catch (error) {
         console.error(error);
-        resultCount.textContent = 'Something went wrong while searching. Check the server and try again.';
+        resultCount.textContent = error.message;
     }
 }
 
@@ -60,19 +69,9 @@ async function searchItunesSongs() {
     resultCount.textContent = 'Searching Apple Music...';
 
     try {
-        var response = await fetch(
+        var songs = await fetchSearchResults(
             'itunes_search.php?q=' + encodeURIComponent(search)
         );
-
-        if (!response.ok) {
-            throw new Error('Apple Music search failed.');
-        }
-
-        var songs = await response.json();
-
-        if (songs.error) {
-            throw new Error(songs.error);
-        }
 
         if (songs.length === 0) {
             resultCount.textContent = 'No songs found on Apple Music.';
@@ -87,7 +86,7 @@ async function searchItunesSongs() {
 
     } catch (error) {
         console.error(error);
-        resultCount.textContent = 'Something went wrong while searching Apple Music.';
+        resultCount.textContent = error.message;
     }
 }
 
@@ -290,10 +289,13 @@ function resetFilters() {
     updateBpm();
     toggleBpm();
 
-    document.getElementById('results').innerHTML = '';
-    document.getElementById('result-count').textContent =
-        'Enter a song or artist and press Search Music.';
+    searchSongs();
 }
+
+// Show the first 36 saved songs when the page opens.
+document.addEventListener('DOMContentLoaded', function () {
+    searchSongs();
+});
 // Check whether a user is logged in and update the navigation bar.
 async function checkLoginStatus() {
     try {
